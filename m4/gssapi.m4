@@ -1,4 +1,4 @@
-# serial 2
+# serial 3
 
 dnl Find the compiler and linker flags for GSS-API.
 dnl
@@ -21,7 +21,7 @@ dnl The canonical version of this file is maintained in the rra-c-util
 dnl package, available at <https://www.eyrie.org/~eagle/software/rra-c-util/>.
 dnl
 dnl Written by Russ Allbery <eagle@eyrie.org>
-dnl Copyright 2024 Russ Allbery <eagle@eyrie.org>
+dnl Copyright 2024, 2026 Russ Allbery <eagle@eyrie.org>
 dnl Copyright 2005-2009, 2011-2012
 dnl     The Board of Trustees of the Leland Stanford Junior University
 dnl
@@ -33,6 +33,10 @@ dnl SPDX-License-Identifier: FSFULLR
 
 dnl Headers to include when probing for Kerberos library properties.
 AC_DEFUN([RRA_INCLUDES_GSSAPI], [[
+#include <sys/types.h>
+#ifdef HAVE_STDINT_H
+# include <stdint.h>
+#endif
 #ifdef HAVE_GSSAPI_GSSAPI_H
 # include <gssapi/gssapi.h>
 #else
