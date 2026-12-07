@@ -1,7 +1,7 @@
 # Automake makefile for rra-c-util.
 #
 # Written by Russ Allbery <eagle@eyrie.org
-# Copyright 2015-2022, 2024 Russ Allbery <eagle@eyrie.org>
+# Copyright 2015-2022, 2024, 2026 Russ Allbery <eagle@eyrie.org>
 # Copyright 2008-2014
 #     The Board of Trustees of the Leland Stanford Junior University
 #
@@ -57,7 +57,7 @@ DISTCHECK_CONFIGURE_FLAGS = --enable-kafs
 # in LIBOBJS that needs the kafs headers.  There isn't any way in Automake
 # that I can find to define additional CPPFLAGS for a specific LIBOBJS
 # member.
-AM_CPPFLAGS = $(KAFS_CPPFLAGS)
+AM_CPPFLAGS = $(KAFS_CPPFLAGS) $(KRB5_CPPFLAGS) $(LIBEVENT_CPPFLAGS)
 
 # Build the included libraries.
 noinst_LIBRARIES = pam-util/libpamutil.a portable/libportable.a util/libutil.a
@@ -183,9 +183,9 @@ tests_tap_libtap_a_SOURCES = tests/tap/basic.c tests/tap/basic.h	\
 
 # kafs tests are built differently depending on whether we use our local
 # libkafs replacement.
-tests_kafs_basic_CPPFLAGS = $(KAFS_CPPFLAGS)
+tests_kafs_basic_CPPFLAGS = $(KAFS_CPPFLAGS) $(KRB5_CPPFLAGS)
 tests_kafs_basic_LDFLAGS = $(KAFS_LDFLAGS)
-tests_kafs_haspag_t_CPPFLAGS = $(KAFS_CPPFLAGS)
+tests_kafs_haspag_t_CPPFLAGS = $(KAFS_CPPFLAGS) $(KRB5_CPPFLAGS)
 tests_kafs_haspag_t_LDFLAGS = $(KAFS_LDFLAGS)
 if NEED_KAFS
     tests_kafs_basic_LDADD = kafs/libkafs.a portable/libportable.a \
