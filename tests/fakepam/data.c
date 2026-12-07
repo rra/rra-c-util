@@ -9,7 +9,7 @@
  * which can be found at <https://www.eyrie.org/~eagle/software/rra-c-util/>.
  *
  * Written by Russ Allbery <eagle@eyrie.org>
- * Copyright 2017, 2020, 2024 Russ Allbery <eagle@eyrie.org>
+ * Copyright 2017, 2020, 2024, 2026 Russ Allbery <eagle@eyrie.org>
  * Copyright 2010-2011, 2014
  *     The Board of Trustees of the Leland Stanford Junior University
  *
@@ -111,7 +111,7 @@ pam_get_item(const pam_handle_t *pamh, int item, PAM_CONST void **data)
         return PAM_SUCCESS;
     case PAM_CONV:
         if (pamh->conversation) {
-            *data = pamh->conversation;
+            *data = (PAM_CONST void *) pamh->conversation;
             return PAM_SUCCESS;
         } else {
             return PAM_BAD_ITEM;
@@ -135,7 +135,7 @@ pam_get_item(const pam_handle_t *pamh, int item, PAM_CONST void **data)
         *data = (PAM_CONST char *) pamh->user;
         return PAM_SUCCESS;
     case PAM_USER_PROMPT:
-        *data = "login: ";
+        *data = (PAM_CONST char *) "login: ";
         return PAM_SUCCESS;
     default:
         return PAM_BAD_ITEM;
@@ -147,7 +147,7 @@ pam_get_item(const pam_handle_t *pamh, int item, PAM_CONST void **data)
  * Set a PAM item.  Currently only PAM_USER is supported.
  */
 int
-pam_set_item(pam_handle_t *pamh, int item, PAM_CONST void *data)
+pam_set_item(pam_handle_t *pamh, int item, const void *data)
 {
     switch (item) {
     case PAM_AUTHTOK:

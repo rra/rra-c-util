@@ -10,7 +10,7 @@
  * which can be found at <https://www.eyrie.org/~eagle/software/rra-c-util/>.
  *
  * Written by Russ Allbery <eagle@eyrie.org>
- * Copyright 2016, 2018, 2020-2021 Russ Allbery <eagle@eyrie.org>
+ * Copyright 2016, 2018, 2020-2021, 2026 Russ Allbery <eagle@eyrie.org>
  * Copyright 2011-2012, 2014
  *     The Board of Trustees of the Leland Stanford Junior University
  *
@@ -154,7 +154,7 @@ compare_string(char *wanted, char *seen, const char *format, ...)
  * Currently only handles a single prompt at a time.
  */
 static int
-converse(int num_msg, const struct pam_message **msg,
+converse(int num_msg, PAM_CONST struct pam_message **msg,
          struct pam_response **resp, void *appdata_ptr)
 {
     struct prompts *prompts = appdata_ptr;
