@@ -9,7 +9,7 @@
  * which can be found at <https://www.eyrie.org/~eagle/software/rra-c-util/>.
  *
  * Written by Russ Allbery <eagle@eyrie.org>
- * Copyright 2015, 2020 Russ Allbery <eagle@eyrie.org>
+ * Copyright 2015, 2020, 2026 Russ Allbery <eagle@eyrie.org>
  * Copyright 2010-2011, 2014
  *     The Board of Trustees of the Leland Stanford Junior University
  *
@@ -115,10 +115,12 @@ BEGIN_DECLS
 
 /* Prototype missing optional PAM functions. */
 #if !HAVE_PAM_SYSLOG
-void pam_syslog(const pam_handle_t *, int, const char *, ...);
+void pam_syslog(const pam_handle_t *, int, const char *, ...)
+    __attribute__((__format__(printf, 3, 4)));
 #endif
 #if !HAVE_PAM_VSYSLOG
-void pam_vsyslog(const pam_handle_t *, int, const char *, va_list);
+void pam_vsyslog(const pam_handle_t *, int, const char *, va_list)
+    __attribute__((__format__(printf, 3, 0)));
 #endif
 
 /* Undo default visibility change. */
