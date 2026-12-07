@@ -1,4 +1,4 @@
-# serial 1
+# serial 2
 
 dnl Find the compiler and linker flags for PCRE2.
 dnl
@@ -28,7 +28,7 @@ dnl The canonical version of this file is maintained in the rra-c-util
 dnl package, available at <https://www.eyrie.org/~eagle/software/rra-c-util/>.
 dnl
 dnl Written by Russ Allbery <eagle@eyrie.org>
-dnl Copyright 2021-2022 Russ Allbery <eagle@eyrie.org>
+dnl Copyright 2021-2022, 2026 Russ Allbery <eagle@eyrie.org>
 dnl Copyright 2010, 2013
 dnl     The Board of Trustees of the Leland Stanford Junior University
 dnl
@@ -73,7 +73,8 @@ AC_DEFUN([_RRA_LIB_PCRE2_INTERNAL],
  AC_CHECK_HEADERS([pcre2.h], [],
     [AS_IF([test x"$1" = xtrue],
         [AC_MSG_ERROR([cannot find usable PCRE2 header])])],
-    [_RRA_INCLUDES_PCRE2])])
+    [_RRA_INCLUDES_PCRE2])
+ RRA_LIB_PCRE2_RESTORE])
 
 dnl The main macro for packages with mandatory PCRE2 support.
 AC_DEFUN([RRA_LIB_PCRE2],
